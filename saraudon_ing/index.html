@@ -1,159 +1,180 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="東京で食べられる長崎皿うどん太麺のお店を集めたマップ">
-  <title>Tokyo Saraudon Map | 太麺皿うどんマップ</title>
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="東京で長崎皿うどんの太麺・やわ麺が食べられるお店を探すマップ。細麺ではなく、もちっとした麺のお店を紹介します。">
+  <title>東京やわ麺帖｜長崎皿うどん太麺マップ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&family=Zen+Kaku+Gothic+New:wght@400;500;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Tokyo Saraudon Map トップ">
-      <span class="brand-mark">皿</span>
-      <span class="brand-text">Tokyo Saraudon<br><strong>THICK NOODLES</strong></span>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="東京やわ麺帖 トップ">
+      <span class="brand-mark" aria-hidden="true">皿</span>
+      <span class="brand-name">東京やわ麺帖<small>TOKYO SARA UDON MAP</small></span>
     </a>
-    <nav class="main-nav" aria-label="メインメニュー">
-      <a href="#map">MAP</a>
-      <a href="#shops">STORE</a>
-      <a href="#voices">VOICE</a>
-      <a href="#faq">FAQ</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+      <a href="#about">太麺って？</a>
+      <a href="#map">お店を探す</a>
+      <a href="#voices">麺のたのしみ</a>
+      <a class="nav-cta" href="#recommend">お店を投稿 <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="header-cta" href="#submit">店を投稿する</a>
   </header>
 
-  <main>
+  <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">NAGASAKI NOODLE GUIDE / TOKYO</p>
-        <h1 id="hero-title">東京で、<br><span>太麺皿うどん。</span></h1>
-        <p class="hero-lead">かりっと揚げた太麺と、熱々のあんかけ。<br>東京都内で太麺が楽しめるお店を地図に集めました。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#shops">お店を探す <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="#about">太麺について <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow"><span class="eyebrow-line"></span> NAGASAKI SARA UDON IN TOKYO</p>
+        <h1 id="hero-title">今日は、<br>太麺の皿うどん。</h1>
+        <p class="hero-lead">あんをまとった、もちもちの麺。<br>東京で出会える「長崎のやわ麺」を地図から探そう。</p>
+        <a class="button button-dark" href="#map">太麺のお店を探す <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><span class="note-icon" aria-hidden="true">!</span> このマップは太麺・やわ麺のお店だけ。細麺の掲載はありません。</div>
+        <span class="hero-index" aria-hidden="true">01 <i></i> 03</span>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img class="hero-image is-active" src="main_v.jpg" alt="あんがたっぷりかかった長崎皿うどんの太麺" fetchpriority="high">
+          <img class="hero-image" src="main_v2.jpg" alt="野菜と海鮮のあんをまとった皿うどんの太麺" aria-hidden="true">
+          <img class="hero-image" src="main_v3.jpg" alt="とろみのあるあんとやわらかな麺の皿うどん" aria-hidden="true">
+          <span class="photo-stamp">NAGASAKI<br><b>皿うどん</b></span>
+          <span class="photo-caption">太麺のもちもち、あんと一緒に。</span>
+        </div>
+        <div class="slider-controls" aria-label="メイン写真のスライド操作">
+          <button class="slider-arrow" type="button" data-slide="prev" aria-label="前の写真">←</button>
+          <div class="slider-dots" aria-label="写真を選択"></div>
+          <button class="slider-arrow" type="button" data-slide="next" aria-label="次の写真">→</button>
         </div>
       </div>
-      <div class="hero-slider" role="region" aria-label="皿うどん画像スライダー" aria-roledescription="carousel">
-        <div class="slider-frame" id="sliderFrame">
-          <button class="slider-arrow slider-prev" type="button" aria-label="前の画像">‹</button>
-          <div class="slider-track" id="sliderTrack"></div>
-          <button class="slider-arrow slider-next" type="button" aria-label="次の画像">›</button>
+      <span class="hero-deco hero-deco-one" aria-hidden="true">長</span>
+      <span class="hero-deco hero-deco-two" aria-hidden="true">SARA UDON</span>
+    </section>
+
+    <div class="ticker" aria-label="このサイトについて">
+      <div class="ticker-track"><span>細麺じゃなくて、太麺。</span><b>✳</b><span>東京で見つける長崎の味</span><b>✳</b><span>細麺じゃなくて、太麺。</span><b>✳</b><span>東京で見つける長崎の味</span><b>✳</b></div>
+    </div>
+
+    <section class="intro section-wrap" id="about">
+      <div class="section-kicker"><span>01</span> KNOW YOUR NOODLES</div>
+      <div class="intro-grid">
+        <div>
+          <h2 class="section-title">「皿うどん」には<br><em>2つの麺</em>がある。</h2>
+          <p class="intro-text">パリパリの細麺だけじゃない。ちゃんぽん麺のような太い麺に、熱々のあんをからめて食べる「太麺皿うどん」も長崎の定番です。お店によって「やわ麺」と呼ばれることも。</p>
         </div>
-        <div class="slider-dots" id="sliderDots" aria-label="スライダー画像選択"></div>
+        <div class="noodle-cards">
+          <article class="noodle-card noodle-card-selected">
+            <span class="noodle-number">01 / THIS MAP</span>
+            <span class="noodle-illustration noodle-illustration-thick" aria-hidden="true">〰</span>
+            <h3>太麺・やわ麺</h3>
+            <p>もっちり麺に、あんがじゅわっ。<br>このマップで紹介するのはこちら。</p>
+            <span class="selected-tag">掲載しています <span aria-hidden="true">↗</span></span>
+          </article>
+          <article class="noodle-card noodle-card-excluded">
+            <span class="noodle-number">02 / NOT LISTED</span>
+            <span class="noodle-illustration" aria-hidden="true">〰</span>
+            <h3>細麺</h3>
+            <p>揚げた麺のパリパリ食感。<br>このマップには掲載していません。</p>
+            <span class="excluded-tag">このサイトでは対象外</span>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="intro" id="about" aria-labelledby="intro-title">
-      <div class="section-heading">
-        <p class="eyebrow">ABOUT THICK NOODLES</p>
-        <h2 id="intro-title">長崎皿うどんには<br>ふたつの麺があります</h2>
-      </div>
-      <p class="intro-text">皿うどんは、揚げ麺とあんかけの組み合わせが特長です。<br>このサイトでは、麺を太麺で提供する店舗を紹介します。</p>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <span class="feature-number">01</span>
-          <div class="feature-icon" aria-hidden="true">麺</div>
-          <h3>太麺</h3>
-          <p>ちゃんぽん麺を揚げる、コシのある定番スタイル。</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-number">02</span>
-          <div class="feature-icon" aria-hidden="true">あ</div>
-          <h3>熱いあんかけ</h3>
-          <p>野菜や海鮮のうまみが広がる、からめやすい甘めのあん。</p>
-        </article>
-        <article class="feature-card">
-          <span class="feature-number">03</span>
-          <div class="feature-icon" aria-hidden="true">東</div>
-          <h3>東京で探す</h3>
-          <p>東京都内の太麺皿うどん店をエリア別にチェック。</p>
-        </article>
+    <section class="feature-band">
+      <div class="section-wrap">
+        <div class="section-kicker section-kicker-light"><span>02</span> WHY THIS MAP</div>
+        <div class="feature-heading">
+          <h2 class="section-title section-title-light">太麺好きのための<br>東京案内。</h2>
+          <p>「細麺じゃなくて、太麺が食べたい」<br>そんな日に、迷わずたどり着けるように。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-num">01</span><span class="feature-icon" aria-hidden="true">⌖</span><h3>地図から見つかる</h3><p>お店の場所をマップで確認。街歩きのついでに立ち寄れます。</p></article>
+          <article class="feature-card"><span class="feature-num">02</span><span class="feature-icon" aria-hidden="true">〰</span><h3>麺の種類がわかる</h3><p>太麺・やわ麺を目印に。細麺のお店は最初から除いています。</p></article>
+          <article class="feature-card"><span class="feature-num">03</span><span class="feature-icon" aria-hidden="true">＋</span><h3>みんなで育てる</h3><p>おすすめのお店や写真を投稿して、太麺の輪を広げましょう。</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="map-section" id="map" aria-labelledby="map-title">
-      <div class="section-heading light-heading">
-        <p class="eyebrow">TOKYO MAP</p>
-        <h2 id="map-title">太麺皿うどんマップ</h2>
+    <section class="shop-section section-wrap" id="map">
+      <div class="section-kicker"><span>03</span> FIND YOUR SARA UDON</div>
+      <div class="section-heading-row">
+        <div><h2 class="section-title">東京の、<em>太麺地図。</em></h2><p class="section-subtitle">気になるお店を選ぶと、地図と紹介が切り替わります。</p></div>
+        <span class="shop-count"><strong id="shop-count">0</strong><small> SPOTS</small></span>
+      </div>
+      <div class="filter-row" role="group" aria-label="麺の種類で絞り込み">
+        <span class="filter-label">NOODLE</span>
+        <button class="filter-chip is-selected" type="button" data-filter="all" aria-pressed="true">すべて</button>
+        <button class="filter-chip" type="button" data-filter="太麺" aria-pressed="false">太麺</button>
+        <button class="filter-chip" type="button" data-filter="やわ麺" aria-pressed="false">やわ麺</button>
       </div>
       <div class="map-layout">
-        <div class="tokyo-map" id="tokyoMap" aria-label="東京都のお店マップ">
-          <div class="map-sea"></div>
-          <span class="map-label map-west">WEST</span>
-          <span class="map-label map-east">EAST</span>
-          <div class="map-pins" id="mapPins"></div>
+        <div class="map-panel">
+          <div class="map-heading"><span class="map-pin-small" aria-hidden="true">●</span><span id="map-label">TOKYO / お店を選択</span><a id="open-map" href="https://www.openstreetmap.org/#map=12/35.6812/139.7671" target="_blank" rel="noopener noreferrer">大きな地図で見る ↗</a></div>
+          <iframe id="shop-map" title="東京の長崎皿うどん太麺のお店の地図" src="https://www.openstreetmap.org/export/embed.html?bbox=139.65%2C35.61%2C139.86%2C35.78&amp;layer=mapnik&amp;marker=35.6812%2C139.7671" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <p class="map-credit">© OpenStreetMap contributors</p>
         </div>
-        <aside class="map-panel">
-          <p class="map-count"><strong id="shopCount">0</strong> shops</p>
-          <div class="area-filters" id="areaFilters" aria-label="エリア絞り込み"></div>
-        </aside>
+        <div class="shop-list" id="shop-list" aria-live="polite"></div>
       </div>
+      <p class="info-caveat"><span aria-hidden="true">※</span> 太麺（軟麺）の提供情報がある店舗を掲載しています。営業状況・メニューは変更されることがあるため、ご来店前に店舗へお問い合わせください。細麺のみのお店は掲載していません。</p>
     </section>
 
-    <section class="shops-section" id="shops" aria-labelledby="shops-title">
-      <div class="section-heading heading-row">
-        <div>
-          <p class="eyebrow">THICK NOODLE SHOPS</p>
-          <h2 id="shops-title">おすすめのお店</h2>
+    <section class="voices-section" id="voices">
+      <div class="section-wrap">
+        <div class="section-kicker"><span>04</span> A LITTLE MORE ABOUT NOODLES</div>
+        <div class="section-heading-row">
+          <div><h2 class="section-title">太麺のたのしみ、<em>あれこれ。</em></h2><p class="section-subtitle">食べ方や感じ方は人それぞれ。あなたのお気に入りも教えてください。</p></div>
+          <span class="quote-mark" aria-hidden="true">“</span>
         </div>
-        <label class="search-box">
-          <span class="sr-only">店名・エリアで検索</span>
-          <input type="search" id="shopSearch" placeholder="店名・エリアで検索">
-        </label>
+        <div class="voice-grid" id="voice-list"></div>
       </div>
-      <div class="shop-grid" id="shopGrid"></div>
     </section>
 
-    <section class="submit-section" id="submit" aria-labelledby="submit-title">
-      <div class="submit-copy">
-        <p class="eyebrow">COMMUNITY LIST</p>
-        <h2 id="submit-title">太麺皿うどん店を<br>教えてください</h2>
-        <p>見つけたお店を地図に追加できます。店名・住所・電話番号・URL・おすすめポイントを入力してください。</p>
-      </div>
-      <form class="submit-form" id="submitForm">
-        <div class="form-grid">
-          <label>店名 *<input name="name" required placeholder="例：長崎〇〇"></label>
-          <label>エリア *<input name="area" required placeholder="例：渋谷区"></label>
-          <label>住所 *<input name="address" required placeholder="東京都◯◯区"></label>
-          <label>電話番号<input name="phone" type="tel" placeholder="03-0000-0000"></label>
-          <label>店舗URL<input name="url" type="url" placeholder="https://"></label>
-          <label>写真 URL<input name="image" type="url" placeholder="https://"></label>
-          <label class="full-field">おすすめコメント *<textarea name="comment" required rows="4" placeholder="太麺の感想やおすすめポイント"></textarea></label>
+    <section class="recommend-section" id="recommend">
+      <div class="section-wrap recommend-grid">
+        <div class="recommend-copy">
+          <div class="section-kicker section-kicker-light"><span>05</span> YOUR SARA UDON SPOT</div>
+          <h2 class="section-title section-title-light">知ってるお店、<br><em>教えてください。</em></h2>
+          <p>太麺・やわ麺を見つけたら、ぜひ投稿を。写真・店名・住所などを入力できます。投稿内容はこの端末のブラウザに保存され、サイト上での公開共有はされません。</p>
+          <div class="recommend-doodle" aria-hidden="true">おいしい<br>発見を、<br><span>シェア！</span></div>
         </div>
-        <button class="button button-primary" type="submit">地図に投稿する <span aria-hidden="true">→</span></button>
-        <p class="form-status" id="formStatus" role="status"></p>
-      </form>
+        <form class="recommend-form" id="recommend-form">
+          <div class="form-heading"><span>POST A SPOT</span><span>✳</span></div>
+          <label class="form-field">お店の名前 <span>必須</span><input name="name" type="text" required maxlength="80" placeholder="例：長崎ちゃんぽん ○○"></label>
+          <label class="form-field">住所 <span>必須</span><input name="address" type="text" required maxlength="160" placeholder="東京都○○区..."></label>
+          <div class="form-row">
+            <label class="form-field">電話番号<input name="phone" type="tel" maxlength="30" placeholder="03-0000-0000"></label>
+            <label class="form-field">麺の種類 <span>必須</span><select name="noodle" required><option value="">選択してください</option><option value="太麺">太麺</option><option value="やわ麺">やわ麺</option></select></label>
+          </div>
+          <label class="form-field">お店のURL<input name="url" type="url" maxlength="300" placeholder="https://..."></label>
+          <label class="form-field">おすすめコメント<textarea name="comment" rows="3" maxlength="300" placeholder="太麺の食感や、お店のおすすめポイント"></textarea></label>
+          <label class="form-field">皿うどんの写真<input class="photo-input" name="photo" type="file" accept="image/*"><small>画像は1枚、5MBまで。端末内に保存します。</small></label>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <button class="button button-light form-submit" type="submit">この端末に保存する <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
     </section>
 
-    <section class="voices-section" id="voices" aria-labelledby="voices-title">
-      <div class="section-heading">
-        <p class="eyebrow">VOICE</p>
-        <h2 id="voices-title">太麺派の口コミ</h2>
+    <section class="faq-section section-wrap" id="faq">
+      <div class="section-kicker"><span>06</span> GOOD TO KNOW</div>
+      <div class="faq-layout">
+        <div><h2 class="section-title">よくある<br><em>質問。</em></h2><p class="section-subtitle">お店に行く前に、ちょっとだけ。</p></div>
+        <div class="faq-list" id="faq-list"></div>
       </div>
-      <div class="voice-grid" id="voiceGrid"></div>
-    </section>
-
-    <section class="faq-section" id="faq" aria-labelledby="faq-title">
-      <div class="section-heading">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title">よくある質問</h2>
-      </div>
-      <div class="faq-list" id="faqList"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-brand">
-      <span class="brand-mark">皿</span>
-      <p>Tokyo Saraudon Map</p>
-    </div>
-    <p class="footer-note">長崎皿うどんの太麺店だけを紹介するコミュニティマップ。</p>
-    <a href="#top">PAGE TOP ↑</a>
+    <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true">皿</span><span class="brand-name">東京やわ麺帖<small>TOKYO SARA UDON MAP</small></span></a>
+    <p>太麺の皿うどんに、東京で出会う。</p>
+    <a href="#top" class="back-top">BACK TO TOP ↑</a>
+    <small class="copyright">© 東京やわ麺帖</small>
   </footer>
-
-  <script src="js/script.js"></script>
 </body>
 </html>
