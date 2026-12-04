@@ -103,6 +103,94 @@ const faqs = [
   }
 ];
 
+const submittedRestaurantsKey = "russian-table-submitted-restaurants";
+const githubRepository = "fyuko2026/fyuko2026.github.io";
+const githubIssuesApi = `https://api.github.com/repos/${githubRepository}/issues`;
+const submissionsUrl = "./submissions.json";
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function loadSubmittedRestaurants() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(submittedRestaurantsKey) || "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter((item) => item && item.type === "restaurant");
+  } catch {
+    return [];
+  }
+}
+
+function saveSubmittedRestaurants(restaurants) {
+  try {
+    localStorage.setItem(submittedRestaurantsKey, JSON.stringify(restaurants));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function resizePhoto(file) {
+  return new Promise((resolve) => {
+    if (!file || !file.size) {
+      resolve("https://placehold.jp/600x400.png?text=Item");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const image = new Image();
+      image.onload = () => {
+        const maxSize = 900;
+        const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", 0.78));
+      };
+      image.onerror = () => resolve("https://placehold.jp/600x400.png?text=Item");
+      image.src = reader.result;
+    };
+    reader.onerror = () => resolve("https://placehold.jp/600x400.png?text=Item");
+    reader.readAsDataURL(file);
+  });
+}
+
+const submittedRestaurants = loadSubmittedRestaurants();
+contentList.unshift(...submittedRestaurants);
+
+async function loadGithubRestaurants() {
+  try {
+    const response = await fetch(`${submissionsUrl}?v=${Date.now()}`, {
+      cache: "no-store"
+    });
+    if (!response.ok) return;
+
+    const restaurants = await response.json();
+    if (!Array.isArray(restaurants)) return;
+
+    for (const restaurant of restaurants) {
+      const alreadyLoaded = contentList.some((item) =>
+        item.type === "restaurant" &&
+        item.name === restaurant.name &&
+        item.prefecture === restaurant.prefecture &&
+        item.address === restaurant.address
+      );
+      if (!alreadyLoaded) contentList.unshift(restaurant);
+    }
+    renderVenues();
+  } catch {
+    // GitHubからの取得に失敗しても、初期店舗一覧とローカル投稿を表示し続ける。
+  }
+}
+
 const prefectureCoordinates = [
   ["北海道", "北海道", 72, 10], ["青森県", "東北", 69, 21], ["岩手県", "東北", 73, 27], ["宮城県", "東北", 70, 32],
   ["秋田県", "東北", 65, 26], ["山形県", "東北", 65, 33], ["福島県", "東北", 68, 38], ["茨城県", "関東", 72, 44],
@@ -129,12 +217,9 @@ document.getElementById("submission-form").addEventListener("submit", (event) =>
   event.preventDefault();
   const form = event.currentTarget;
   const data = new FormData(form);
-  const photoFile = data.get("photo");
-  const photoUrl = photoFile && photoFile.size ? URL.createObjectURL(photoFile) : "https://placehold.jp/600x400.png?text=Item";
   const menu = data.get("menu").trim();
   const comment = data.get("comment").trim();
-
-  contentList.unshift({
+  const restaurant = {
     type: "restaurant",
     name: data.get("name").trim(),
     prefecture: data.get("prefecture"),
@@ -144,19 +229,44 @@ document.getElementById("submission-form").addEventListener("submit", (event) =>
     url: data.get("url").trim(),
     menu,
     description: comment,
-    image: photoUrl,
     tags: menu ? menu.split(/[,、]/).map((tag) => tag.trim()).filter(Boolean).slice(0, 3) : ["おすすめ"]
-  });
+  };
 
-  selectedPrefecture.value = data.get("prefecture");
+  const body = [
+    "<!--restaurant-submission",
+    JSON.stringify(restaurant),
+    "-->",
+    "",
+    "## 店舗情報",
+    `- 店名: ${restaurant.name}`,
+    `- 都道府県: ${restaurant.prefecture}`,
+    `- 市区町村・エリア: ${restaurant.city}`,
+    `- 住所: ${restaurant.address || "未入力"}`,
+    `- 電話番号: ${restaurant.phone || "未入力"}`,
+    `- おすすめメニュー: ${restaurant.menu || "未入力"}`,
+    `- 公式URL: ${restaurant.url || "未入力"}`,
+    "",
+    "## おすすめコメント",
+    restaurant.description
+  ].join("\n");
+
+  const issueUrl = new URL(`https://github.com/${githubRepository}/issues/new`);
+  issueUrl.searchParams.set("title", `[ロシア料理店] ${restaurant.name}`);
+  issueUrl.searchParams.set("body", body);
+
+  contentList.unshift(restaurant);
+  const restaurants = [restaurant, ...loadSubmittedRestaurants()];
+  saveSubmittedRestaurants(restaurants);
+  selectedPrefecture.value = restaurant.prefecture;
   searchQuery.value = "";
   document.getElementById("search-input").value = "";
   renderPrefectures();
   renderMapPins();
   renderVenues();
-  form.reset();
-  document.getElementById("form-status").textContent = "投稿ありがとうございました。店舗一覧に追加しました。";
-  document.getElementById("map").scrollIntoView({ behavior: "smooth" });
+
+  const status = document.getElementById("form-status");
+  status.textContent = "GitHubで投稿画面を開きます。ログイン後、投稿内容を作成して「Submit new issue」を押してください。";
+  window.open(issueUrl.toString(), "_blank", "noopener,noreferrer");
 });
 
 function getMatchingVenues() {
@@ -214,12 +324,12 @@ function renderVenues() {
   }
   grid.innerHTML = venues.map((venue) => `
     <article class="venue-card">
-      ${venue.image ? `<img class="venue-photo" src="${venue.image}" alt="${venue.name}の写真">` : ""}
+      ${venue.image ? `<img class="venue-photo" src="${escapeHtml(venue.image)}" alt="${escapeHtml(venue.name)}の写真">` : ""}
       <span class="venue-arrow" aria-hidden="true">↗</span>
-      <div class="venue-region">${venue.prefecture} · ${venue.city}</div>
-      <h4>${venue.name}</h4>
-      <p>${venue.description}</p>
-      <div class="venue-tags">${venue.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
+      <div class="venue-region">${escapeHtml(venue.prefecture)} · ${escapeHtml(venue.city)}</div>
+      <h4>${escapeHtml(venue.name)}</h4>
+      <p>${escapeHtml(venue.description)}</p>
+      <div class="venue-tags">${venue.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
     </article>
   `).join("");
 }
@@ -324,3 +434,4 @@ renderVenues();
 renderStories();
 renderReviews();
 renderFaqs();
+loadGithubRestaurants();

@@ -1,0 +1,85 @@
+name: Publish Russian Restaurant Submissions
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: publish-russian-restaurants
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: startsWith(github.event.issue.title, '[ロシア料理店]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Add submitted restaurant
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const path = "russia_ok/submissions.json";
+          const body = process.env.ISSUE_BODY || "";
+          const match = body.match(/<!--restaurant-submission\s*([\s\S]*?)\s*-->/);
+
+          if (!match) {
+            console.log("Machine-readable restaurant data not found.");
+            process.exit(0);
+          }
+
+          let restaurant;
+          try {
+            restaurant = JSON.parse(match[1]);
+          } catch {
+            console.log("Restaurant data is invalid JSON.");
+            process.exit(0);
+          }
+
+          if (!restaurant || restaurant.type !== "restaurant" ||
+              typeof restaurant.name !== "string" ||
+              typeof restaurant.prefecture !== "string") {
+            console.log("Restaurant data is incomplete.");
+            process.exit(0);
+          }
+
+          let restaurants = [];
+          if (fs.existsSync(path)) {
+            try {
+              restaurants = JSON.parse(fs.readFileSync(path, "utf8"));
+              if (!Array.isArray(restaurants)) restaurants = [];
+            } catch {
+              restaurants = [];
+            }
+          }
+
+          const exists = restaurants.some((item) =>
+            item.name === restaurant.name &&
+            item.prefecture === restaurant.prefecture &&
+            item.address === restaurant.address
+          );
+
+          if (!exists) {
+            restaurants.unshift(restaurant);
+            fs.writeFileSync(path, JSON.stringify(restaurants, null, 2) + "\n");
+          }
+          NODE
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add russia_ok/submissions.json
+          if git diff --cached --quiet; then
+            echo "No new restaurant to publish."
+            exit 0
+          fi
+          git diff --cached --quiet || git commit -m "Publish restaurant submission"
+          git push
