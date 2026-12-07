@@ -150,6 +150,34 @@ img {
   color: inherit;
 }
 
+.language-switch {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.language-switch button {
+  padding: 5px 7px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.language-switch button[aria-pressed="true"] {
+  border-color: #d226ca;
+  background: #d226ca;
+  color: #fff;
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
 /*--------------------------------
  メインビジュアル
 ---------------------------------*/
@@ -484,6 +512,15 @@ img {
   }
 
   .gnav-item span {
+    font-size: 10px;
+  }
+
+  .language-switch {
+    gap: 2px;
+  }
+
+  .language-switch button {
+    padding: 4px;
     font-size: 10px;
   }
 
