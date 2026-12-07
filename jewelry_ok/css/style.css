@@ -1,0 +1,536 @@
+@charset "UTF-8";
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* 幅を指定した要素（タグ）にborder、paddingを設定した際に要素が広がってしまうことを防ぐため */      
+}
+
+body {
+    font-family: "Oswald", "Noto Sans JP", sans-serif;
+    font-weight: 300;
+    line-height: 1;
+    /* 各ブラウザが持っている外部・内部余白、行間を初期化する */
+    color: #333;
+    /* サイト全体の文字色を定義しておく */
+}
+
+ul {
+    list-style: none;
+    /*   liの装飾を削除する  */
+}
+
+a {
+    text-decoration: none;
+    /*   aタグの初期設定。aタグはでデフォルトで持っている下線を消しておく */
+}
+
+img{
+    max-width: 100%;
+    /* 親要素の大きさ以上大きくならない かつ、自分の大きさ以上にはならない */
+    vertical-align: bottom;
+    /* imgは、文字と同等扱いなので、必ず下部に余白（デセンダー）が出来てしまうのを防ぐ。他の防ぐ方法としてインライン要素をブロック要素に変える方法もあり */
+}
+
+
+/*-----------------------------------------
+    html setting
+------------------------------------------*/
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    /* headerの高さの部分に滑り込むのを防ぐ */        
+}
+
+/*-----------------------------------------
+    header setting
+------------------------------------------*/
+
+header{
+    position: fixed;
+    /* pof */
+    top: 0;
+    /* t0 */
+    left: 0;
+    /* l0 */
+    width: 100%;
+    /* w100p */
+    background-color: #fff;
+    /* bgc - パララックスのレイヤ下にある画像を透過させないため */
+}
+
+header .header_inner {
+    max-width:1024px;
+    /* レスポンシブ対応踏まえて  ma1024 -> max-width:1024px; 1024px以下は可変 */
+    padding: 0 20px;
+    /* 左右に余白 p0-20 */
+    margin: 0 auto;
+    /* 幅指定ブロックの中央揃い m0-a */
+    display: flex;
+    /* 子要素、水平方向の揃えの親要素設定  */
+    height: 100px;
+    /* 高さ指定 100px */
+    align-items: center;
+    /* heightの垂直中央揃えのオプション  */
+    justify-content: space-between;
+    /* 横並び対象子要素の両端揃い設定 */
+}
+
+header .logo{
+    text-align: center;
+}
+
+header h1{
+    width: 250px;
+    /* 今回はh1で囲んでいる画像の拡張子がsvgなので、親枠の幅を設定しないと枠のある幅まで広がるので幅を指定 */
+    padding-bottom: 5px;
+    margin: 0 auto;
+     /* フォントサイズや、その他のデザイン装飾は適宜設定 */
+}
+
+header p{
+    font-size: 14px;
+    /* fz14 */
+    font-weight: 400;
+   
+    /* フォントサイズは適宜設定 */
+}
+
+
+
+/*-----------------------------------------
+    nav_menu setting
+------------------------------------------*/
+
+
+nav ul {
+    display: flex;
+    /* 子要素、水平方向の揃えの親要素設定  */   
+}
+
+
+nav li a {
+    display: block;
+    /* aタグをブロックボックスに設定してマウスの反応範囲を広げる */
+    padding: 15px 25px;
+    /* aタグのテキストに上下（15px）、左右のpadding（25px） */
+    color: #444;
+    /* フォントカラー装飾は適宜設定 */
+    font-weight: 500;
+    /*  */
+    transition: 0.3s;
+
+}
+
+nav li a:hover {
+    color: #f00;
+    /* ホバー時の背景色、フォントカラーは適宜 */
+}
+
+
+
+/*-----------------------------------------
+    main_image setting
+------------------------------------------*/
+.main_image{
+    padding: 100px 10px 0;
+    /* headerがpositionを使い、その高さ100px浮き上がっている場所に滑り込んでいるので、その滑り込んでいる分をpadding 100px 10px 0で補う */
+    background-color: #fff;
+    /* bgc - パララックスのレイヤ下にある画像を透過させないため */
+}
+
+.main_image ul{
+    display: grid;
+    /* dg -> display: grid */
+    grid-template-columns: repeat(5,1fr);
+    /* gtc -> grid-template-columns:repeat() */
+    gap: 10px;
+    /* g10 -> gap:10px */
+    grid-auto-rows: 230px;
+    /* gar180 -> grid-auto-rows: 180px  */
+
+}
+
+.main_image li img{
+    object-fit: cover;
+    /* ob cover */
+    width: 100%;
+    /* w100p */
+    height: 100%;
+    /* h100p */
+}
+
+.main_image li.list1{
+    grid-column: 1/3;
+    /* gc -> grid-column: */
+    grid-row: 1/3;
+    /* gr -> grid-row: */
+}
+.main_image li.list4{
+    grid-column: 4/6;
+    /* gc -> grid-column: */
+    grid-row: 1/2;
+    /* gr -> grid-row: */
+}
+
+
+
+/*-----------------------------------------
+   main mainの中で共通なタグの設定
+------------------------------------------*/
+main h2{
+    font-size: 24px;
+    /* フォントサイズ、24pxほどに設定 */
+    padding: 40px 0 60px;
+    /* 見出しの余白 -> p40-0-60 */
+}
+
+main h3{
+    font-size: 20px;
+    /* フォントサイズ、20pxほどに設定  fz20 */
+    border-left: 4px solid #000;
+    /* 左枠線4px -> bdl 修正枠線4px border-left: 4px solid #000; */
+    padding: 6px 8px;
+    /* 見出しの余白 p6-8 */
+    margin-bottom: 8px;
+    /* mb8 */
+}
+
+main h4{
+    font-size: 18px;
+    /* フォントサイズ、18pxほどに設定 fz18 */
+    font-weight: 400;
+    /* fw400 */
+    margin-bottom: 5px;
+    /* 完成形を見ながら装飾は適宜設定 */
+}
+
+main section{
+    background-color: #fff;
+    /* bgc - パララックスのレイヤ下にある画像を透過させないため */
+}
+
+main .container{
+    padding:30px 10px 140px;
+    /* 各containerのブロックに内側の余白（p30-10-140程度）を設定 */
+    max-width: 1024px;
+    /* ma1024 */
+    margin: 0 auto;
+    /* m0-a */
+}
+
+
+/*-----------------------------------------
+     message setting
+------------------------------------------*/
+ .message{
+    text-align: center;
+    /* テキスト中央揃い */
+    /* padding: 60px 20px 100px; */
+    /* 内側余白、上60px、左右20px、下100px程度で設定 */
+    margin-bottom: 300px;
+    /* パララックス表示のためのmb300 */
+}
+
+
+.message h2 br.sp{
+    display: none;
+    /* pcの場合消す dn */
+}
+
+
+.message p{
+    line-height: 2.2;
+    /* lh2.2 */
+    /* 行間設定、適宜　一般的には、1.5前後〜2前後での行間設定がよしとされる */
+    letter-spacing: 0.07em;
+    /* ls -> letter-spacing */
+    font-weight: 400;
+    /* fw400 */
+}
+
+.message::before{
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../jewelry_p/pallarax_tiara.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    z-index: -1;
+}
+
+
+/*-----------------------------------------
+    .product setting
+------------------------------------------*/
+
+
+
+.product ul{
+    display: grid;
+    /* dg -> display: grid */    
+    grid-template-columns: repeat(4,1fr);
+    /* gtc -> grid-template-columns:repeat() */    
+    gap: 80px 25px;
+    /* gapの設定 g80-15 -> gap:80px 25px  */
+}
+
+.product li{
+    display: grid;
+  /* 縦方向に配置 */
+    align-content: space-between; 
+    /* 最初の行は一番上、最後の行は一番下に配置 */
+    }
+
+.product li .upper{
+    padding-bottom: 20px;
+}
+
+
+.product li .upper .photo{
+    aspect-ratio: 5/4;
+    /* asr */
+    margin-bottom: 8px;
+    /* mb8 */
+    /* aspect-ratioの設定 4/3ほど */
+}
+
+.product li .upper .photo img{
+    object-fit: cover;
+    /* ob - cover */
+    width: 100%;
+    /* w100p */
+    height: 100%;
+    /* h100p */
+    /* object-fitの設定 */
+}
+
+.product li .upper .txt{
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 5px;
+    text-align: justify;
+    /* 行間、文字間の設定 lh1.5 ls0.07emほど */
+}
+
+.product li .price{
+    font-size: 14px;
+    text-align: right;
+    padding-right: 10px;
+    font-weight: bold;
+}
+
+
+/*-----------------------------------------
+    footer setting
+------------------------------------------*/
+
+footer{
+    background-color: #333;
+}
+
+.footer_inner{
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+.footer_inner p{
+    text-align: right;
+    padding: 70px 30px;
+}
+.footer_inner small{
+    color: #fff;
+}
+
+
+
+
+@media (max-width: 768px){
+/* ---------------------------------------
+
+  pc側で設定されている値を変更、または初期値に戻す
+  ヨコ並びの設定を初期値に display:flex -> display:block;
+  幅指定されている要素  width:○○px または、width:○○% を初期値に戻す -> width:100% または、 width:auto;
+  pc側と重複しているものは不必要 -> 削除
+  あとは、微調整 -> スマホ用レイアウトに必要なCSSを追加等
+
+---------------------------------------- */
+
+/*-----------------------------------------
+    header responsive setting
+------------------------------------------*/
+    
+header .header_inner {
+  
+    display: block;
+    /* 子要素、水平方向の揃えの親要素設定無効 -> db  */
+    height: auto;
+    /* 高さ指定 初期設定 -> auto */
+}
+
+header .logo{
+    padding: 15px 0 0;
+}
+
+/*-----------------------------------------
+    nav_menu responsive setting
+------------------------------------------*/
+nav ul {
+    justify-content: center;
+    /* 子要素、中央揃い  */   
+    flex-wrap: wrap;
+}
+
+nav li a {
+    padding: 15px 10px;
+    /* aタグのテキストに上下（15px）、左右のpadding（10px） */
+    min-height: 44px;
+    line-height: 14px;
+    white-space: nowrap;
+
+}
+
+/*-----------------------------------------
+    main_image responsive setting
+------------------------------------------*/
+.main_image{
+    padding: 115px 10px 0;
+    /* logoとnavがタテ並びになったため滑り込みの値の調整 */
+}
+
+.main_image ul{
+
+    grid-template-columns: repeat(2,1fr);
+    /* gtc -> grid-template-columns:repeat() 2に修正 */
+    grid-auto-rows: 150px;
+    /* gar150 -> grid-auto-rows: 150px 修正 */
+
+}
+
+.main_image li.list2{
+    grid-column: 1/2;
+    /* gc -> grid-column: */
+    grid-row: 3/4;
+    /* gr -> grid-row: */
+}
+.main_image li.list5{
+    grid-column:2/3;
+    /* gc -> grid-column: */
+    grid-row: 3/4;
+    /* gr -> grid-row: */
+}
+.main_image li.list4{
+    grid-column:1/3;
+    /* gc -> grid-column: */
+    grid-row: 4/5;
+    /* gr -> grid-row: */
+}
+
+
+
+
+
+/*-----------------------------------------
+    main responsive setting
+------------------------------------------*/
+main h2{
+    line-height: 1.7;
+    /* 行間 lh1.7　追加 */
+}
+
+/*-----------------------------------------
+    message responsive setting
+------------------------------------------*/
+.message h2 br.sp{
+    display: block;
+    /* spの場合有効 db */
+}
+.message p{
+    text-align: left;
+    /* ta -> text-align: left 初期値に戻す */
+}
+
+/*-----------------------------------------
+  .product responsive setting
+-----------------------------------------*/
+
+.product ul{
+    grid-template-columns: repeat(2,1fr);
+    /* gtc -> grid-template-columns:repeat() */    
+}
+
+
+}
+/* media end */
+
+@media (max-width: 480px){
+    header .header_inner {
+        padding: 0 8px;
+    }
+
+    header h1 {
+        width: 200px;
+    }
+
+    nav li a {
+        padding: 12px 7px;
+        font-size: 13px;
+    }
+
+    .main_image {
+        padding: 105px 6px 0;
+    }
+
+    .main_image ul {
+        grid-auto-rows: 120px;
+        gap: 6px;
+    }
+
+    main h2 {
+        font-size: 20px;
+        padding: 30px 0 40px;
+    }
+
+    main h3 {
+        font-size: 18px;
+    }
+
+    main .container {
+        padding: 30px 8px 80px;
+    }
+
+    .message {
+        margin-bottom: 180px;
+    }
+
+    .message p {
+        line-height: 1.9;
+        letter-spacing: 0.03em;
+    }
+
+    .product ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 50px 12px;
+    }
+
+    .product li .upper .txt {
+        font-size: 12px;
+    }
+
+    .footer_inner p {
+        padding: 40px 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px){
+    .product ul {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}

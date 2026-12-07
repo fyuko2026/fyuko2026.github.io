@@ -1,0 +1,565 @@
+@charset "UTF-8";
+
+*{
+    margin: 0 ;
+    padding: 0;
+    box-sizing: border-box;
+    /* 幅を指定した要素（タグ）にborder、paddingを設定した際に要素が広がってしまうことを防ぐため */
+}
+
+body {
+    /* font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif; */
+    /*   上記は  各OSに適したフォントファミリー */
+    /* 今回は、google fontのみ使用 */
+font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    /* font-family: "Oswald", sans-serif; */
+    font-weight: 400;
+    /* font-weight: 400; */
+    color: #222;
+    /* サイト全体の文字色を定義しておく */
+    line-height: 1;
+    /* 文字行間のリセット */
+}
+
+ul {
+    list-style: none;
+    /*   liの装飾を削除する  */
+}
+
+a {
+    text-decoration: none;
+    /*   aタグの初期設定。aタグはでデフォルトで持っている下線を消しておく */
+}
+
+img{
+    max-width: 100%;
+    /* 親要素の大きさ以上大きくならず、かつ、自身の原寸大以上に大きくならない */
+    vertical-align: bottom;
+    /* imgは、文字と同等扱いなので、必ず下部に余白（デセンダー）が出来てしまうのを防ぐ。他の防ぐ方法としてインライン要素をブロック要素に変える方法もあり */
+}
+/* ここまでリセットCSS */
+
+/*-----------------------------------------
+    max-setting ( レイアウトの大枠 )
+-----------------------------------------*/
+
+.container {
+    max-width: 1024px;
+    /* 最大値、1024px それ以下可変　max-width使用 ->  ma1024*/
+    margin: 0 auto;
+    /* ブロック要素の中央揃い　m0ｰa */
+    padding: 80px 15px 200px;
+    /* 各sectionに、上80x　左右15px　下200px程度に設定 */
+    background-color: #fff;
+    /* 教科書の設定にないけど背景色使白 -> bgc */
+}
+
+/*-----------------------------------------
+    html - setting   
+-----------------------------------------*/
+html{
+    scroll-behavior: smooth;
+    /* ページ内リンクのアニメーション -> scroll-behavior: smooth; */
+
+    /* ページ内リンクのアニメーション -> scroll-behavior: smooth; */
+    scroll-padding-top: 58px;
+    /* navの高さの分滑り込んでいる要素を、その高さだけ滑り込みを抑える */    
+}
+
+/*-----------------------------------------
+    header - setting   
+-----------------------------------------*/
+
+header{
+    /* 背景画像のヒーローヘッダーの設定 -> h100vh */
+    height: 100vh;
+    /* 表示されるwindowの高さを100% → 100vhで設定　いわゆるヒーローヘッダーの設定 */
+    position: relative;
+    /* positionを使って、headerの子要素h1の位置を、header領域の四隅から自由に配置するため -> po */
+    background-color: #ddd;
+    /* ダミーの背景色 */
+
+}
+
+header h1 {
+    position: absolute;
+    /* headerの四隅からの自由な配置 -> poa */
+    padding: 40px 60px 48px;
+    /* paddingの設定 -> p40-60-48 */
+    background-color: rgba(255, 255, 255, 0.8);
+    /* 背景色、#fffの透明度、0.8程度 -> bgc */
+    top: 50%;
+    left: 40px;
+    /* top、leftからの距離は適宜 -> t50p l40 */
+
+    font-size: 32px;
+    font-weight: 400;
+    /* デフォルトで太字をノーマルに32px以上で適当 -> fz32 fw400 */
+    
+}
+
+header img{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+/*-----------------------------------------
+  header nav - setting   
+-----------------------------------------*/
+
+header nav{
+    position: fixed;
+    /* navの固定 -> pof */
+    top: 0;
+    left: 0;
+    /* 画面のtop:0 → y座標0 left:0 ｘ座標0 で設定 -> t0 l0 */
+    width: 100%;
+    /* positionを使うと親からの継承ができなくなるので、自身で幅設定。今回はwidth: 100% ; -> w100p */
+    background-color:rgba(255, 255, 255, 0.6);
+    /* 背景色設定 → 少し透明に -> bgc */
+
+}
+
+header nav ul{
+    display: flex;
+    /* liを横並びさせる display:flex -> df */
+    justify-content: center;
+    /* flexでの横並び・横配置を中央寄せの設定 -> jcc */
+}
+
+
+header nav ul a{
+    display: block;
+    /* マウスの反応領域を広げるため -> db */
+    padding: 20px 50px;
+    /* 上下・左右の余白適宜 -> p20-50 */
+    color: #000;
+    /* 文字の色適宜 -> c#000 */
+    font-size: 18px;
+    /* fz18 */
+    transition: 0.4s;
+    /* ホバーの時の変化の時間設定 -> transition */
+} 
+
+header nav ul a:hover{
+    background-color: #ccc;
+}
+
+/*-----------------------------------------
+    main - setting   
+-----------------------------------------*/
+
+main h2{
+    font-size: 40px;
+    /* フォントサイズ、40px前後で設定 -> fz40*/
+    font-weight: 400;
+    /* 文字の太さ -> fw400 */
+    padding: 30px 0 40px;
+    /* 上下の内側余白、30px 40px設定 -> p30-0-40 */
+    text-align: center;
+    /* 文字中央 -> tac */
+}
+
+
+/*-----------------------------------------
+各section - setting   
+-----------------------------------------*/
+section{
+    border: 1px solid #000;
+    /* 教科書の設定にないあくまでもダミーの枠線 -> bd */
+}
+
+/*-----------------------------------------
+message - setting   
+-----------------------------------------*/
+
+
+.message{
+    /* 教科書では各sectionごと背景色を変える設定 */
+    background-color: #e0a5d5;   
+    margin-bottom: 300px;
+ }
+ .message p{
+    line-height: 2.2;
+    /* 行間広め -> lh2.2 */
+    text-align: center;
+    /* 中央揃い -> tac */
+    margin-bottom: 50px;
+    /* mb50 */
+}
+
+.message ul{
+    display: flex;
+    justify-content: space-between;
+    /* 横並び、両端揃い設定 -> df jcsb */
+}
+
+.message ul li{
+    width: 31%;
+    /* 幅、31%設定 -> w31p */
+    height: 250px;
+    /* h250 */
+}   
+
+.message ul li img{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    /* imgの親要素内で画像のカバーの設定 ob -> cover w100p h100p */    
+}  
+.message::before{
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(../img/weddengshikijyou_b_.jpg);
+    background-size: cover;
+    z-index: -1;
+}
+/*-----------------------------------------
+    voice - setting   
+-----------------------------------------*/
+
+.voice{
+    background-color: #d38aba
+}
+
+.voice ul{
+    display: flex;
+    justify-content: space-between;
+    /* 横並び、両端揃い設定 */
+}
+
+.voice ul li{
+    width: 28%;
+    /* 幅、28%設定 */
+    /* liにアスペクト比を作るのではなく、子要素のp.photoにアスペクト比を作る */
+    /* 子要素のp.photoは、liと同じ幅を継承するから */
+} 
+
+.voice li .photo{
+    aspect-ratio: 1/1;
+    /* アスペクト比 1/1 -> asr -> 1/1 */
+    margin-bottom: 10px;
+    /* mb10 */
+}
+
+.voice li .photo img{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    /* imgの親要素内で画像のカバーの設定 ob -> cover w100p h100p */ 
+    border-radius: 50%;
+    /* ボーダーラディウス -> bdrs の50%で正円作成 -> bdrs50p */
+} 
+
+.voice li .text{
+    line-height: 1.8;
+    padding: 0 10px;
+    /* 適宜設定 lh1.8 p0-10  */
+
+}
+
+
+
+
+/*-----------------------------------------
+    date - setting   
+-----------------------------------------*/
+
+
+ .date{
+    /* 教科書では各sectionごと背景色を変える設定 */
+    background-color: #ea8cd4;
+}
+
+
+.date .date_item{
+    display: flex;
+    /* 横並び設定 */
+    padding: 30px 0;
+    /* 余白上限、30px設定 -> 無くてもよい */
+    align-items: center;
+    /* タテ中央揃い */
+}
+
+.date_item .photo{
+    width: 55%;
+    /* 幅、55%*/
+    height: 400px;
+    /* h400 */
+} 
+
+.date_item .photo img{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    /* imgの親要素内で画像のカバーの設定 ob -> cover w100p h100p */      
+}
+
+.date_item .text{
+    width: 45%;
+    /* 幅、45%*/
+}
+
+.date_item .text p{
+    padding: 40px 60px;
+    /* 上下左右の余白、40px、60pxほど */
+    background-color: rgba(111, 230, 167, 0.6);
+    /* 透明の背景色の設定 */
+    margin-left: -100px;
+    /* 左側の外側余白を、−100pxほどに設定し、左側のブロックに重ねる */
+    line-height: 1.5;
+    /* 行間設定 -> lh1.5 */
+    font-size: 40px;
+    /* fz40 */
+}
+
+.date_item .text p span{
+    font-size: 20px;
+    /* fz20 */
+    margin: 0 10px;
+    /* m0-10 */
+}
+
+/*-----------------------------------------
+    access - setting   
+-----------------------------------------*/
+
+
+ .access{
+    /* 教科書では各sectionごと背景色を変える設定 */
+    background-color: #d38aba;
+}
+
+.access iframe{
+    width: 100%;
+    height: 300px;
+    margin-bottom: 20px;
+}
+
+.access p{
+    text-align: center;
+    font-size: 14px;
+}
+
+/*-----------------------------------------
+    qaa - setting   
+-----------------------------------------*/
+
+
+.qaa{
+    /* 教科書では各sectionごと背景色を変える設定 */
+    background-color: #e06dc9;  
+}
+
+
+.qaa dl dt{
+    padding: 20px;
+    /* p20 */
+    color: #fff;
+    /* c#fff */
+    background-color: #333;
+    /* bgc#333 */
+    margin-bottom: 10px;
+    /* mb10 */
+
+}
+
+.qaa dl dd{
+    padding: 5px 20px;
+    /* p5-10 */
+    line-height: 1.6;
+    /* lh1.6 */
+    margin-bottom: 50px;
+    /* mb50 */
+}
+
+/*-----------------------------------------
+    footer - setting   
+-----------------------------------------*/
+
+footer{
+    background-color: #ddd;
+}
+
+footer p{
+    text-align: center;
+    padding: 150px 0 150px;
+}
+
+/*-----------------------------------------
+    responsive - setting
+-----------------------------------------*/
+
+@media screen and (max-width: 768px) {
+    html {
+        scroll-padding-top: 48px;
+    }
+
+    .container {
+        padding: 60px 20px 100px;
+    }
+
+    main h2 {
+        font-size: 32px;
+        padding: 20px 0 30px;
+    }
+
+    header {
+        height: 70vh;
+        min-height: 480px;
+    }
+
+    header h1 {
+        left: 20px;
+        right: 20px;
+        bottom: 40px;
+        top: auto;
+        padding: 24px 20px;
+        font-size: 24px;
+        text-align: center;
+    }
+
+    header nav ul {
+        width: 100%;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    header nav ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    header nav ul a {
+        min-width: max-content;
+        padding: 14px 14px;
+        font-size: 13px;
+    }
+
+    .message {
+        margin-bottom: 120px;
+    }
+
+    .message p {
+        line-height: 2;
+        margin-bottom: 35px;
+    }
+
+    .message p br {
+        display: none;
+    }
+
+    .message ul {
+        gap: 12px;
+    }
+
+    .message ul li {
+        height: 180px;
+    }
+
+    .voice ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+    }
+
+    .voice ul li {
+        width: min(100%, 420px);
+    }
+
+    .voice li .text {
+        line-height: 1.8;
+    }
+
+    .date .date_item {
+        flex-direction: column;
+    }
+
+    .date_item .photo,
+    .date_item .text {
+        width: 100%;
+    }
+
+    .date_item .photo {
+        height: 320px;
+    }
+
+    .date_item .text p {
+        margin: -40px 20px 0;
+        padding: 24px;
+        font-size: 28px;
+    }
+
+    .access iframe {
+        height: 350px;
+    }
+
+    .qaa dl dt {
+        line-height: 1.5;
+    }
+
+    footer p {
+        padding: 80px 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 50px 15px 80px;
+    }
+
+    main h2 {
+        font-size: 28px;
+    }
+
+    header {
+        min-height: 420px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    header nav ul a {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .message ul {
+        flex-direction: column;
+    }
+
+    .message ul li {
+        width: 100%;
+        height: 220px;
+    }
+
+    .date_item .photo {
+        height: 240px;
+    }
+
+    .date_item .text p {
+        margin: -20px 10px 0;
+        font-size: 22px;
+    }
+
+    .date_item .text p span {
+        font-size: 16px;
+        margin: 0 4px;
+    }
+
+    .access iframe {
+        height: 280px;
+    }
+
+    .qaa dl dt,
+    .qaa dl dd {
+        font-size: 14px;
+    }
+}
