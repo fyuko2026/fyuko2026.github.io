@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPサイト</title>
+    <link rel="stylesheet" href="css/style.css">
+        <link rel="canonical" href="https://sv15.static.ne.jp/pc-site/">
+</head>
+<body>
+    <main class="sp-page">
+        <img class="sp-background" src="img/horse.webp" alt="">
+        <div class="sp-overlay"></div>
+        <nav class="language-switcher" aria-label="Language">
+            <button type="button" data-language="ja" aria-pressed="true">日本語</button>
+            <button type="button" data-language="en" aria-pressed="false">English</button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+        </nav>
+        <section class="sp-content">
+            <h1>BORN TO BE FREE</h1>
+            <p class="lead" data-i18n="description">ルールや常識を超えて、魂が望む場所へと向かう自由の記憶</p>
+            <a class="pc-link" data-i18n="pcLink" href="https://sv15.static.ne.jp/pc-site/">PC版を表示</a>
+        </section>
+        <button id="sound-toggle" type="button" aria-pressed="false">
+            馬の足音を再生
+        </button>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>
